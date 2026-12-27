@@ -1,0 +1,16 @@
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+
+    openrouter_api_key: SecretStr
+    openrouter_model: str
+    openrouter_fallback_models: str = "openrouter/free"
+
+    model_config = SettingsConfigDict(
+        env_file = ".env",
+        env_file_encoding = "utf-8",
+        extra = "ignore"
+    )
+
+settings = Settings()
