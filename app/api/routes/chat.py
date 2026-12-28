@@ -6,6 +6,7 @@ from langchain_core.messages import SystemMessage, HumanMessage
 
 from app.api.schemas import CustomerMessage, AssistantResponse
 from app.config.llm import llm
+from app.agents.intent_classifier import classify_cutomer_intent
 
 logger = logging.getLogger(__name__)
 
@@ -61,4 +62,20 @@ async def chat(payload: CustomerMessage):
         raise HTTPException(
             status_code = 502,
             detail = "Unable to process the request through the LLM service."
+        ) from exc
+
+@router.post("/classify")
+async def classify(payload: CustomerMessage):
+
+    try:
+        result = await classify_cutomer_intent(payload.message)
+        
+        # We are using model_dump() because Pydantic v2 provides this method to convert a model instance into a Python dictionary that FastAPI can serialize.
+        return result.model_dump()
+    except Exception as exc:
+        logger.exception("Intent classification failed")
+
+        raise HTTPException(
+            status_code = 502,
+            detail = "Intent classification failed."
         ) from exc
