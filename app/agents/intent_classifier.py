@@ -19,7 +19,7 @@ async def classify_cutomer_intent( customer_message: str ) -> CustomerIntent:
             Choose exactly one intent:
             - order_tracking: asks about the status or delivery of an order.
             - refund_request: asks for a refund, return, or purchase cancellation.
-            - product_question: asks about product features, availability,
+            - product_question: asks about product features, availability, prices,
               compatibility, or use.
             - complaint: reports dissatisfaction or a service problem without a
               more specific primary request above.

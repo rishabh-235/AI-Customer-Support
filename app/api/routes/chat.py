@@ -7,6 +7,7 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from app.api.schemas import CustomerMessage, AssistantResponse
 from app.config.llm import llm
 from app.agents.intent_classifier import classify_cutomer_intent
+from app.agents.order_agent import handle_order_query
 
 logger = logging.getLogger(__name__)
 
@@ -79,3 +80,9 @@ async def classify(payload: CustomerMessage):
             status_code = 502,
             detail = "Intent classification failed."
         ) from exc
+
+@router.post("/order")
+async def order_chat(payload: CustomerMessage):
+    answer = await handle_order_query(payload.message)
+
+    return AssistantResponse(answer=answer)
