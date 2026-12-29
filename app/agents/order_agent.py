@@ -1,8 +1,17 @@
-from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
-from app.config.llm import llm
-from app.tools.order_tools import get_order_status
+from langchain_core.messages import (
+    SystemMessage,
+    HumanMessage,
+    ToolMessage
+)
 
-tools = [get_order_status]
+from app.config.llm import llm
+from app.tools.order_tools import (
+    get_order_status,
+    get_order_details
+)
+from app.agents.schemas import AgentResult
+
+tools = [get_order_status, get_order_details]
 tool_map = {tool.name: tool for tool in tools}
 
 # In LangChain, bind_tools() makes tools available to a chat model.
@@ -14,8 +23,9 @@ async def handle_order_query(customer_message: str):
         SystemMessage(
             content = (
                 "You are a customer support assistant. "
-                "Use the order status tool when the customer "
-                "asks about an order. Never invent order details."
+                "Use the order status tool when the customer asks about an order status. "
+                "Use the order details tool when the customer asks about an order details. "
+                "Never invent order details."
             )
         ),
         HumanMessage(content = customer_message)
@@ -37,6 +47,7 @@ async def handle_order_query(customer_message: str):
     if not response.tool_calls: 
         return response.content
     
+    tool_results = []
     for tool_call in response.tool_calls:
         selected_tool = tool_map.get(tool_call["name"])
 
@@ -44,6 +55,7 @@ async def handle_order_query(customer_message: str):
             raise ValueError("Unknown tool requested by model")
         
         result = await selected_tool.ainvoke(tool_call["args"])
+        tool_results.append(result)
 
         message.append(
             ToolMessage(
@@ -54,4 +66,11 @@ async def handle_order_query(customer_message: str):
 
     final_response = await llm_with_tools.ainvoke(message)
 
-    return final_response.content
+    return AgentResult(
+        agent="order_agent",
+        status="success",
+        data={
+            "tool_results": tool_results
+        },
+        message=str(final_response.content)
+    )

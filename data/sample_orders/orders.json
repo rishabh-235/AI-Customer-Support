@@ -1,0 +1,72 @@
+{
+  "ORD1024": {
+    "status": "shipped",
+    "expected_delivery": "2026-12-30",
+    "tracking_id": "TRK98765",
+    "items": [
+      {
+        "name": "Wireless Mouse",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "name": "USB-C Cable",
+        "quantity": 2,
+        "unit_price": 9.5
+      }
+    ],
+    "total_price": 43.99,
+    "shipping_address": {
+      "street": "123 Example Street",
+      "city": "Springfield",
+      "state": "IL",
+      "postal_code": "62701",
+      "country": "USA"
+    }
+  },
+  "ORD1025": {
+    "status": "processing",
+    "expected_delivery": "2027-01-02",
+    "tracking_id": null,
+    "items": [
+      {
+        "name": "Mechanical Keyboard",
+        "quantity": 1,
+        "unit_price": 79.99
+      }
+    ],
+    "total_price": 79.99,
+    "shipping_address": {
+      "street": "456 Sample Avenue",
+      "city": "Madison",
+      "state": "WI",
+      "postal_code": "53703",
+      "country": "USA"
+    }
+  },
+  "ORD1026": {
+    "status": "delivered",
+    "expected_delivery": "2026-12-20",
+    "tracking_id": "TRK98767",
+    "items": [
+      {
+        "name": "Laptop Stand",
+        "quantity": 1,
+        "unit_price": 39.5
+      },
+      {
+        "name": "Notebook Set",
+        "quantity": 2,
+        "unit_price": 6.25
+      }
+    ],
+    "total_price": 52.0,
+    "shipping_address": {
+      "street": "789 Demo Road",
+      "city": "Portland",
+      "state": "OR",
+      "postal_code": "97201",
+      "country": "USA"
+    }
+  }
+}
