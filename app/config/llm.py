@@ -11,6 +11,7 @@ fallback_models = [
     for model in settings.openrouter_fallback_models.split(",")
     if model.strip() and model.strip() != settings.openrouter_model
 ]
+
 llm = ChatOpenRouter(
     model = settings.openrouter_model,
     api_key = settings.openrouter_api_key.get_secret_value(),

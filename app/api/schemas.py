@@ -15,31 +15,3 @@ class CustomerMessage(BaseModel):
 
 class AssistantResponse(BaseModel):
     answer: str
-
-class CustomerIntent(BaseModel):
-    
-    intent: Literal[
-        "order_tracking",
-        "refund_request",
-        "product_question",
-        "complaint",
-        "other"
-    ] = Field(
-        description = "The primary intent of the customer"
-    )
-
-    order_id: str | None = Field(
-        description = "Order ID if explicitly provided, otherwise null"
-    )
-
-    requires_tool: bool = Field(
-        description = "Whether an external business operation or lookup is required"
-    )
-
-    priority: Literal[
-        "low",
-        "medium",
-        "high"
-    ] = Field(
-        description = "Priority of the customer's request"
-    )

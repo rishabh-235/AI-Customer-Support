@@ -1,7 +1,7 @@
 from langchain_core.messages import SystemMessage, HumanMessage
 
 from app.config.llm import llm
-from app.api.schemas import CustomerIntent
+from app.agents.schemas import CustomerIntent
 
 structured_llm = llm.with_structured_output(
     CustomerIntent,
